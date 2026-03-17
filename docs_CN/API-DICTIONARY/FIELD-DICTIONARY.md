@@ -20,6 +20,7 @@
 | `chainId` | 链 ID 字符串，示例：`1`、`11155111`、`bitcoin-mainnet` |
 | `chainNamespace` | 链命名空间，示例：`evm`、`btc`、`solana`、`ton`、`tron` |
 | `assetId` | 资产标识，示例：`NOVO`、`USDT`、`BTC` |
+| `tokenAddress` | ERC20 场景可选；EVM 合约地址（`0x...`） |
 | `standard` | 资产标准，见上方通用枚举 |
 | `address` | 通用地址字符串 |
 | `owner` | 资产所有者地址 |

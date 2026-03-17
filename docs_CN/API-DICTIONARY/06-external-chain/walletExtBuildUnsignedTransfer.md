@@ -7,7 +7,7 @@
 - 说明：外链构建。
 
 ## 2. 入参总览
-- 规格：{ connector, chain, assetId, from, to, amount }
+- 规格：{ connector, chain, assetId, from, to, amount, standard?, tokenAddress? }
 
 ### 2.1 入参字段字典
 | 字段 | 可选值/规则 |
@@ -18,6 +18,8 @@
 | from | 来源地址；必须与签名账户一致。 |
 | to | 目标地址。 |
 | amount | 字符串，使用最小单位，禁止浮点。 |
+| standard | EVM 可选；可选值: native / erc20，默认 native。 |
+| tokenAddress | EVM erc20 可选；不填时会尝试按 chain + assetId 自动解析（如主网 USDT）。 |
 
 ## 3. 回参总览
 - 规格：{ unsignedPayload, signIntentId?, payloadFormat?, raw? }
@@ -37,12 +39,13 @@
 ```ts
 const result = await client.walletExtBuildUnsignedTransfer(
 {
-  "connector": "btc",
-  "chain": "bitcoin-mainnet",
-  "assetId": "BTC",
-  "from": "bc1qfromexample0000000000000000000000000000",
-  "to": "bc1qtoexample000000000000000000000000000000",
-  "amount": "100000"
+  "connector": "evm",
+  "chain": "1",
+  "standard": "erc20",
+  "assetId": "USDT",
+  "from": "0x1111111111111111111111111111111111111111",
+  "to": "0x2222222222222222222222222222222222222222",
+  "amount": "1000000"
 }
 );
 ```
@@ -55,12 +58,13 @@ const result = await client.walletExtBuildUnsignedTransfer(
   "method": "wallet_ext_buildUnsignedTransfer",
   "params": [
     {
-      "connector": "btc",
-      "chain": "bitcoin-mainnet",
-      "assetId": "BTC",
-      "from": "bc1qfromexample0000000000000000000000000000",
-      "to": "bc1qtoexample000000000000000000000000000000",
-      "amount": "100000"
+      "connector": "evm",
+      "chain": "1",
+      "standard": "erc20",
+      "assetId": "USDT",
+      "from": "0x1111111111111111111111111111111111111111",
+      "to": "0x2222222222222222222222222222222222222222",
+      "amount": "1000000"
     }
   ]
 }

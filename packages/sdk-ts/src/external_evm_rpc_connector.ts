@@ -29,6 +29,8 @@ export interface EvmTxStatusResult {
   receipt?: unknown;
 }
 
+export type EvmAssetStandard = "native" | "erc20";
+
 interface JsonRpcEnvelope<T> {
   jsonrpc: string;
   id: number;
@@ -137,6 +139,21 @@ export class ExternalEvmRpcConnector {
     return this.call<string>("eth_getBalance", [owner, blockTag]);
   }
 
+  async getErc20Balance(
+    tokenAddress: string,
+    owner: string,
+    blockTag: string = "latest"
+  ): Promise<string> {
+    const callResult = await this.call<string>("eth_call", [
+      {
+        to: normalizeEvmAddress(tokenAddress),
+        data: buildErc20BalanceOfCallData(owner)
+      },
+      blockTag
+    ]);
+    return parseQuantity(callResult).toString(10);
+  }
+
   async getTransactionCount(owner: string, blockTag: string = "pending"): Promise<string> {
     return this.call<string>("eth_getTransactionCount", [owner, blockTag]);
   }
@@ -189,6 +206,41 @@ export class ExternalEvmRpcConnector {
     };
   }
 
+  async buildUnsignedErc20Transfer(input: {
+    from?: string;
+    tokenAddress: string;
+    to: string;
+    amountToken: string;
+    nonce?: string;
+    chainId?: string;
+    gasLimit?: string;
+    maxFeePerGas?: string;
+    maxPriorityFeePerGas?: string;
+  }): Promise<EvmUnsignedTransfer> {
+    const chainId = input.chainId ?? (await this.ethChainId());
+    const nonce = input.nonce
+      ? normalizeQuantity(input.nonce)
+      : input.from
+        ? await this.getTransactionCount(input.from, "pending")
+        : "0x0";
+    const fee = await this.getFeeSuggestion();
+    const transferData = buildErc20TransferCallData(input.to, input.amountToken);
+    return {
+      type: "0x2",
+      chainId: normalizeQuantity(chainId),
+      nonce: normalizeQuantity(nonce),
+      to: normalizeEvmAddress(input.tokenAddress),
+      value: "0x0",
+      gas: normalizeQuantity(input.gasLimit ?? "0x186a0"),
+      maxFeePerGas: normalizeQuantity(input.maxFeePerGas ?? fee.maxFeePerGas),
+      maxPriorityFeePerGas: normalizeQuantity(
+        input.maxPriorityFeePerGas ?? fee.maxPriorityFeePerGas
+      ),
+      data: transferData,
+      from: input.from
+    };
+  }
+
   async broadcastSignedTx(signedRawTx: string): Promise<{ txHash: string; status: "submitted" }> {
     const txHash = await this.call<string>("eth_sendRawTransaction", [signedRawTx]);
     return {
@@ -236,4 +288,28 @@ function normalizeQuantity(value: string): string {
     return `0x${body}`;
   }
   return toQuantity(BigInt(v));
+}
+
+function normalizeEvmAddress(value: string): string {
+  const v = value.trim();
+  if (!/^0x[0-9a-fA-F]{40}$/.test(v)) {
+    throw new Error(`invalid evm address: ${value}`);
+  }
+  return `0x${v.slice(2).toLowerCase()}`;
+}
+
+function encodeEvmAddressAsWord(value: string): string {
+  return normalizeEvmAddress(value).slice(2).padStart(64, "0");
+}
+
+function encodeQuantityWord(value: string): string {
+  return normalizeQuantity(value).slice(2).padStart(64, "0");
+}
+
+function buildErc20BalanceOfCallData(owner: string): string {
+  return `0x70a08231${encodeEvmAddressAsWord(owner)}`;
+}
+
+function buildErc20TransferCallData(to: string, amountToken: string): string {
+  return `0xa9059cbb${encodeEvmAddressAsWord(to)}${encodeQuantityWord(amountToken)}`;
 }

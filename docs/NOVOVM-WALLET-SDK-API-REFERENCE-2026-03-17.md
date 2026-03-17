@@ -80,11 +80,11 @@
 
 | SDK method | RPC | Input | Output |
 |---|---|---|---|
-| `walletExtGetBalance(input)` | `wallet_ext_getBalance` | `{ connector, chain, assetId, owner }` | `{ amount, raw? }` |
-| `walletExtBuildUnsignedTransfer(input)` | `wallet_ext_buildUnsignedTransfer` | `{ connector, chain, assetId, from, to, amount }` | `{ unsignedPayload, signIntentId?, payloadFormat?, raw? }` |
+| `walletExtGetBalance(input)` | `wallet_ext_getBalance` | `{ connector, chain, assetId, owner, standard?, tokenAddress? }` | `{ amount, raw? }` |
+| `walletExtBuildUnsignedTransfer(input)` | `wallet_ext_buildUnsignedTransfer` | `{ connector, chain, assetId, from, to, amount, standard?, tokenAddress? }` | `{ unsignedPayload, signIntentId?, payloadFormat?, raw? }` |
 | `walletExtBroadcastSignedTx(input)` | `wallet_ext_broadcastSignedTx` | `{ connector, chain, signedPayload }` | `TransferSubmitResult` |
 | `walletExtGetTxStatus(input)` | `wallet_ext_getTxStatus` | `{ connector, chain, txHash }` | `{ status, receipt?, txHash?, raw? }` |
-| `walletExtTransferWithSigner(input)` | composed | `{ connector, chain, assetId, from, to, amount, signer, ... }` | one-call result |
+| `walletExtTransferWithSigner(input)` | composed | `{ connector, chain, assetId, from, to, amount, standard?, tokenAddress?, signer, ... }` | one-call result |
 
 ### 8.1 BTC Minimal Commands
 
@@ -116,6 +116,34 @@ const submit = await client.walletExtBroadcastSignedTx({
   connector: "btc",
   chain: "bitcoin-mainnet",
   signedPayload: "020000..."
+});
+```
+
+### 8.2 External EVM ERC20 (USDT) Minimal Commands
+
+1. Query USDT balance
+```ts
+const bal = await client.walletExtGetBalance({
+  connector: "evm",
+  chain: "1",
+  standard: "erc20",
+  assetId: "USDT",
+  owner: "0x1111111111111111111111111111111111111111"
+  // optional: tokenAddress: "0xdAC17F958D2ee523a2206206994597C13D831ec7"
+});
+```
+
+2. Build unsigned USDT transfer
+```ts
+const built = await client.walletExtBuildUnsignedTransfer({
+  connector: "evm",
+  chain: "1",
+  standard: "erc20",
+  assetId: "USDT",
+  from: "0x1111111111111111111111111111111111111111",
+  to: "0x2222222222222222222222222222222222222222",
+  amount: "1000000" // 1 USDT in 6-decimal base units
+  // optional: tokenAddress: "0xdAC17F958D2ee523a2206206994597C13D831ec7"
 });
 ```
 

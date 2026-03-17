@@ -6,7 +6,7 @@
 - Category: 06-external-chain
 
 ## 2. Input
-- Input spec: `{ connector, chain, assetId, from, to, amount, signer, ... }`
+- Input spec: `{ connector, chain, assetId, from, to, amount, standard?, tokenAddress?, signer, ... }`
 
 ### 2.1 Field Rules
 | Field | Rule |
@@ -17,6 +17,8 @@
 | from | Sender address. |
 | to | Recipient address. |
 | amount | String in smallest unit, integer semantics only. |
+| standard | Optional for EVM. Allowed: native / erc20. Default: native. |
+| tokenAddress | Optional for EVM erc20. If omitted, router will resolve from `assetId` when possible (for example USDT on chain 1). |
 | signer | See [FIELD-DICTIONARY](../FIELD-DICTIONARY.md). |
 
 ## 3. Output
@@ -34,12 +36,13 @@
 ```ts
 const result = await client.walletExtTransferWithSigner(
 {
-  "connector": "btc",
-  "chain": "bitcoin-mainnet",
-  "assetId": "BTC",
-  "from": "bc1qfromexample0000000000000000000000000000",
-  "to": "bc1qtoexample000000000000000000000000000000",
-  "amount": "546",
+  "connector": "evm",
+  "chain": "1",
+  "standard": "erc20",
+  "assetId": "USDT",
+  "from": "0x1111111111111111111111111111111111111111",
+  "to": "0x2222222222222222222222222222222222222222",
+  "amount": "1000000",
   "signer": "example_signer"
 }
 );

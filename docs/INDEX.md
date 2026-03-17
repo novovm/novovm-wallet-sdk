@@ -4,6 +4,10 @@
   - `NOVOVM-WALLET-SDK-PANORAMA-ARCH-2026-03-16.md`
 - SDK developer handbook:
   - `NOVOVM-WALLET-SDK-DEVELOPER-HANDBOOK-2026-03-17.md`
+- Download and install guide:
+  - `NOVOVM-WALLET-SDK-DOWNLOAD-INSTALL-GUIDE-2026-03-17.md`
+- Version notes:
+  - `NOVOVM-WALLET-SDK-VERSION-NOTES-2026-03-17.md`
 - SDK API reference (grouped by category):
   - `NOVOVM-WALLET-SDK-API-REFERENCE-2026-03-17.md`
 - API dictionary (split by category/method):

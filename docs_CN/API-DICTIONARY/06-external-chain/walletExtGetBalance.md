@@ -7,7 +7,7 @@
 - 说明：若注入 `externalRouter` 则优先本地。
 
 ## 2. 入参总览
-- 规格：{ connector, chain, assetId, owner }
+- 规格：{ connector, chain, assetId, owner, standard?, tokenAddress? }
 
 ### 2.1 入参字段字典
 | 字段 | 可选值/规则 |
@@ -16,6 +16,8 @@
 | chain | 链标识字符串；示例: mainnet / 1 / bitcoin-mainnet / solana-mainnet-beta。 |
 | assetId | 资产标识；示例: NOVO / USDT / BTC。 |
 | owner | 资产所有者地址。 |
+| standard | EVM 可选；可选值: native / erc20，默认 native。 |
+| tokenAddress | EVM erc20 可选；不填时会尝试按 chain + assetId 自动解析（如主网 USDT）。 |
 
 ## 3. 回参总览
 - 规格：{ amount, raw? }
@@ -33,10 +35,11 @@
 ```ts
 const result = await client.walletExtGetBalance(
 {
-  "connector": "btc",
-  "chain": "bitcoin-mainnet",
-  "assetId": "BTC",
-  "owner": "bc1qownerexample000000000000000000000000000"
+  "connector": "evm",
+  "chain": "1",
+  "standard": "erc20",
+  "assetId": "USDT",
+  "owner": "0x1111111111111111111111111111111111111111"
 }
 );
 ```
@@ -49,10 +52,11 @@ const result = await client.walletExtGetBalance(
   "method": "wallet_ext_getBalance",
   "params": [
     {
-      "connector": "btc",
-      "chain": "bitcoin-mainnet",
-      "assetId": "BTC",
-      "owner": "bc1qownerexample000000000000000000000000000"
+      "connector": "evm",
+      "chain": "1",
+      "standard": "erc20",
+      "assetId": "USDT",
+      "owner": "0x1111111111111111111111111111111111111111"
     }
   ]
 }

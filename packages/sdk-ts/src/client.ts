@@ -1225,13 +1225,17 @@ export class WalletSdkClient {
     chain: string;
     assetId: string;
     owner: string;
+    standard?: "native" | "erc20";
+    tokenAddress?: string;
   }): Promise<{ amount: string; raw?: unknown }> {
     if (this.externalRouter) {
       return this.externalRouter.getBalance({
         connector: this.toExternalConnectorKind(input.connector),
         chain: input.chain,
         assetId: input.assetId,
-        owner: input.owner
+        owner: input.owner,
+        standard: input.standard,
+        tokenAddress: input.tokenAddress
       });
     }
     return this.call("wallet_ext_getBalance", [input]);
@@ -1244,6 +1248,8 @@ export class WalletSdkClient {
     from: string;
     to: string;
     amount: string;
+    standard?: "native" | "erc20";
+    tokenAddress?: string;
   }): Promise<{ unsignedPayload: string; signIntentId?: string; payloadFormat?: string; raw?: unknown }> {
     if (this.externalRouter) {
       const out = await this.externalRouter.buildUnsignedTransfer({
@@ -1252,7 +1258,9 @@ export class WalletSdkClient {
         assetId: input.assetId,
         from: input.from,
         to: input.to,
-        amount: input.amount
+        amount: input.amount,
+        standard: input.standard,
+        tokenAddress: input.tokenAddress
       });
       return {
         unsignedPayload: out.unsignedPayload,
@@ -1313,6 +1321,8 @@ export class WalletSdkClient {
     from: string;
     to: string;
     amount: string;
+    standard?: "native" | "erc20";
+    tokenAddress?: string;
     signer: TransferIntentSigner;
     waitForFinal?: boolean;
     pollIntervalMs?: number;
@@ -1335,7 +1345,12 @@ export class WalletSdkClient {
       stage: "start",
       percent: 0,
       method: "wallet_ext_transferWithSigner",
-      data: { connector: input.connector, chain: input.chain, assetId: input.assetId }
+      data: {
+        connector: input.connector,
+        chain: input.chain,
+        assetId: input.assetId,
+        standard: input.standard ?? "native"
+      }
     });
 
     const built = await this.walletExtBuildUnsignedTransfer({
@@ -1344,7 +1359,9 @@ export class WalletSdkClient {
       assetId: input.assetId,
       from: input.from,
       to: input.to,
-      amount: input.amount
+      amount: input.amount,
+      standard: input.standard,
+      tokenAddress: input.tokenAddress
     });
     this.emitProgress(onProgress, {
       flowId,
@@ -1363,7 +1380,7 @@ export class WalletSdkClient {
       transfer: {
         domain: "external_chain",
         chain: input.chain,
-        standard: "native",
+        standard: (input.standard ?? "native") as AssetTransferInput["standard"],
         assetId: input.assetId,
         from: input.from,
         to: input.to,

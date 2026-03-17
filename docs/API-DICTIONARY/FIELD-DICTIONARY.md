@@ -45,6 +45,7 @@
 | cipherText | Ciphertext content. |
 | from | Sender address. |
 | amount | String in smallest unit, integer semantics only. |
+| tokenAddress | Optional EVM token contract address (`0x...`) for ERC20 mode. |
 | password | Required in local mode for key/local-security operations. |
 | nonce | Nonce. |
 | broadcast | Boolean broadcast flag. |

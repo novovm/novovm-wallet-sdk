@@ -6,6 +6,11 @@
   - `[EVM-PLUGIN]` plugin compatibility capability
   - `external_chain` tooling layer (BTC/Solana/TON/TRON/EVM external)
 - Principle: mainnet and plugin co-exist, not either-or.
+- Independence rule:
+  - This SDK is an independent client SDK package for mobile/desktop/server apps.
+  - It does not require a local `superVM` process to run.
+  - Cryptography/signing/proof are local-first; networking is only for chain RPC/query/broadcast.
+  - If your app already embeds a host runtime (any runtime), use in-process transport adapter.
 
 ## 2. Quick Start
 
@@ -16,14 +21,22 @@ npm install
 npm run build
 ```
 
-### 2.2 Client Initialization (In-Process Preferred)
+### 2.2 Client Initialization (In-Process Preferred, No superVM Hard Dependency)
 ```ts
 import { WalletSdkClient } from "@novovm/wallet-sdk";
+
+const hostRuntime = {
+  async handleJsonRpc(payload) {
+    // Replace with your own in-process runtime adapter.
+    // This is NOT a required dependency on "superVM".
+    return yourRuntime.handleJsonRpc(payload);
+  }
+};
 
 const client = new WalletSdkClient({
   rpcTransport: {
     async send(payload) {
-      return supervmRuntime.handleJsonRpc(payload);
+      return hostRuntime.handleJsonRpc(payload);
     }
   }
 });
@@ -46,6 +59,7 @@ const domain = await client.getMethodDomain("eth_getBalance");
 
 ### 3.1 Remote RPC Mode
 - Use `endpoint` for `wallet_*`, `eth_*`, and `web300*`.
+- `endpoint` is optional and only needed when your runtime is out-of-process.
 
 ### 3.2 Local-First Mode (Recommended)
 - Inject managers for offline-first execution:

@@ -6,12 +6,15 @@ import { ExternalTonRpcConnector } from "./external_ton_rpc_connector";
 import { ExternalTronRpcConnector } from "./external_tron_rpc_connector";
 
 export type ExternalConnectorKind = "evm" | "btc" | "solana" | "ton" | "tron";
+export type ExternalAssetStandard = "native" | "erc20";
 
 export interface ExternalBalanceQuery {
   connector: ExternalConnectorKind;
   chain: string;
   assetId: string;
   owner: string;
+  standard?: ExternalAssetStandard;
+  tokenAddress?: string;
 }
 
 export interface ExternalUnsignedTransferBuildInput {
@@ -21,6 +24,8 @@ export interface ExternalUnsignedTransferBuildInput {
   from: string;
   to: string;
   amount: string;
+  standard?: ExternalAssetStandard;
+  tokenAddress?: string;
 }
 
 export interface ExternalUnsignedTransferResult {
@@ -88,8 +93,21 @@ export class ExternalAssetRouter {
     switch (input.connector) {
       case "evm": {
         const evm = this.requireConnector("evm");
+        const standard = normalizeExternalAssetStandard(input.standard);
+        if (standard === "erc20") {
+          const tokenAddress = resolveEvmTokenAddress({
+            chain: input.chain,
+            assetId: input.assetId,
+            tokenAddress: input.tokenAddress
+          });
+          const amount = await evm.getErc20Balance(tokenAddress, input.owner, "latest");
+          return {
+            amount,
+            raw: { standard, tokenAddress, amountBaseUnits: amount }
+          };
+        }
         const amount = await evm.getBalance(input.owner, "latest");
-        return { amount, raw: { balanceHex: amount } };
+        return { amount, raw: { standard, balanceHex: amount } };
       }
       case "btc": {
         const btc = this.requireConnector("btc");
@@ -123,10 +141,34 @@ export class ExternalAssetRouter {
     switch (input.connector) {
       case "evm": {
         const evm = this.requireConnector("evm");
+        const standard = normalizeExternalAssetStandard(input.standard);
+        if (standard === "erc20") {
+          const tokenAddress = resolveEvmTokenAddress({
+            chain: input.chain,
+            assetId: input.assetId,
+            tokenAddress: input.tokenAddress
+          });
+          const raw = await evm.buildUnsignedErc20Transfer({
+            from: input.from,
+            tokenAddress,
+            to: input.to,
+            amountToken: input.amount,
+            chainId: input.chain
+          });
+          return {
+            connector: input.connector,
+            chain: input.chain,
+            payloadFormat: "evm_unsigned_erc20_transfer_tx_json_v1",
+            unsignedPayload: JSON.stringify(raw),
+            signIntentId,
+            raw: { ...raw, standard, tokenAddress }
+          };
+        }
         const raw = await evm.buildUnsignedTransfer({
           from: input.from,
           to: input.to,
-          amountWei: input.amount
+          amountWei: input.amount,
+          chainId: input.chain
         });
         return {
           connector: input.connector,
@@ -134,7 +176,7 @@ export class ExternalAssetRouter {
           payloadFormat: "evm_unsigned_tx_json_v1",
           unsignedPayload: JSON.stringify(raw),
           signIntentId,
-          raw
+          raw: { ...raw, standard }
         };
       }
       case "btc": {
@@ -391,4 +433,78 @@ type ConnectorByKind = {
 
 function newExternalSignIntentId(connector: ExternalConnectorKind): string {
   return `ext_${connector}_${Date.now()}`;
+}
+
+function normalizeExternalAssetStandard(value?: string): ExternalAssetStandard {
+  const v = (value ?? "native").trim().toLowerCase();
+  if (v === "native" || v === "erc20") {
+    return v;
+  }
+  throw new ExternalConnectorError({
+    connector: "evm",
+    code: "INVALID_RESPONSE",
+    message: `unsupported evm asset standard '${value}', expected native|erc20`
+  });
+}
+
+const EVM_KNOWN_TOKEN_BY_CHAIN: Record<string, Record<string, string>> = {
+  "1": {
+    USDT: "0xdac17f958d2ee523a2206206994597c13d831ec7"
+  }
+};
+
+function resolveEvmTokenAddress(input: {
+  chain: string;
+  assetId: string;
+  tokenAddress?: string;
+}): string {
+  if (input.tokenAddress) {
+    return normalizeEvmAddress(input.tokenAddress);
+  }
+  if (looksLikeEvmAddress(input.assetId)) {
+    return normalizeEvmAddress(input.assetId);
+  }
+  const chain = normalizeEvmChainIdKey(input.chain);
+  const ticker = input.assetId.trim().toUpperCase();
+  const hit = EVM_KNOWN_TOKEN_BY_CHAIN[chain]?.[ticker];
+  if (hit) {
+    return normalizeEvmAddress(hit);
+  }
+  throw new ExternalConnectorError({
+    connector: "evm",
+    code: "UNSUPPORTED",
+    message:
+      `cannot resolve erc20 token address for assetId='${input.assetId}' on chain='${input.chain}', provide tokenAddress`
+  });
+}
+
+function looksLikeEvmAddress(value: string): boolean {
+  return /^0x[0-9a-fA-F]{40}$/.test(value.trim());
+}
+
+function normalizeEvmAddress(value: string): string {
+  const v = value.trim();
+  if (!looksLikeEvmAddress(v)) {
+    throw new ExternalConnectorError({
+      connector: "evm",
+      code: "INVALID_RESPONSE",
+      message: `invalid evm address: ${value}`
+    });
+  }
+  return `0x${v.slice(2).toLowerCase()}`;
+}
+
+function normalizeEvmChainIdKey(chain: string): string {
+  const raw = chain.trim().toLowerCase();
+  try {
+    if (raw.startsWith("0x")) {
+      return BigInt(raw).toString(10);
+    }
+    if (/^\d+$/.test(raw)) {
+      return BigInt(raw).toString(10);
+    }
+  } catch (_err) {
+    // keep raw fallback
+  }
+  return raw;
 }

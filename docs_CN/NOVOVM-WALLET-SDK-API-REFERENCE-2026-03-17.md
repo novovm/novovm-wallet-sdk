@@ -86,11 +86,11 @@
 
 | SDK 方法 | RPC 方法 | 入参 | 回参 | 说明 |
 |---|---|---|---|---|
-| `walletExtGetBalance(input)` | `wallet_ext_getBalance` | `{ connector, chain, assetId, owner }` | `{ amount, raw? }` | 若注入 `externalRouter` 则优先本地。 |
-| `walletExtBuildUnsignedTransfer(input)` | `wallet_ext_buildUnsignedTransfer` | `{ connector, chain, assetId, from, to, amount }` | `{ unsignedPayload, signIntentId?, payloadFormat?, raw? }` | 外链构建。 |
+| `walletExtGetBalance(input)` | `wallet_ext_getBalance` | `{ connector, chain, assetId, owner, standard?, tokenAddress? }` | `{ amount, raw? }` | 若注入 `externalRouter` 则优先本地。 |
+| `walletExtBuildUnsignedTransfer(input)` | `wallet_ext_buildUnsignedTransfer` | `{ connector, chain, assetId, from, to, amount, standard?, tokenAddress? }` | `{ unsignedPayload, signIntentId?, payloadFormat?, raw? }` | 外链构建。 |
 | `walletExtBroadcastSignedTx(input)` | `wallet_ext_broadcastSignedTx` | `{ connector, chain, signedPayload }` | `TransferSubmitResult` | 外链广播。 |
 | `walletExtGetTxStatus(input)` | `wallet_ext_getTxStatus` | `{ connector, chain, txHash }` | `{ status, receipt?, txHash?, raw? }` | 外链状态。 |
-| `walletExtTransferWithSigner(input)` | 组合调用 | `{ connector, chain, assetId, from, to, amount, signer, ... }` | `{ built, sign, submit, finalStatus? }` | 外链一调用流程。 |
+| `walletExtTransferWithSigner(input)` | 组合调用 | `{ connector, chain, assetId, from, to, amount, standard?, tokenAddress?, signer, ... }` | `{ built, sign, submit, finalStatus? }` | 外链一调用流程。 |
 
 #### 4.6.1 BTC 查询/交易最小命令模板
 
@@ -138,6 +138,37 @@ const status = await client.walletExtGetTxStatus({
   connector: "btc",
   chain: "bitcoin-mainnet",
   txHash: "..."
+});
+```
+
+#### 4.6.2 EVM ERC20（USDT）最小命令模板
+
+1. 查询 USDT 余额
+
+```ts
+const out = await client.walletExtGetBalance({
+  connector: "evm",
+  chain: "1",
+  standard: "erc20",
+  assetId: "USDT",
+  owner: "0x1111111111111111111111111111111111111111"
+  // 可选：tokenAddress: "0xdAC17F958D2ee523a2206206994597C13D831ec7"
+});
+// out.amount: string（token 最小单位，USDT 为 6 位小数）
+```
+
+2. 构建 USDT 待签名交易
+
+```ts
+const built = await client.walletExtBuildUnsignedTransfer({
+  connector: "evm",
+  chain: "1",
+  standard: "erc20",
+  assetId: "USDT",
+  from: "0x1111111111111111111111111111111111111111",
+  to: "0x2222222222222222222222222222222222222222",
+  amount: "1000000" // 1 USDT（6 位精度）
+  // 可选：tokenAddress: "0xdAC17F958D2ee523a2206206994597C13D831ec7"
 });
 ```
 

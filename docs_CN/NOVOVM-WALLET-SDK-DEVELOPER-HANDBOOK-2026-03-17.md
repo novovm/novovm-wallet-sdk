@@ -6,6 +6,10 @@
   - `[EVM-PLUGIN]` 插件兼容能力
   - `external_chain` 外链工具层（BTC/Solana/TON/TRON/EVM 外链）
 - 原则：主网与插件并存，不是二选一。
+- 独立性口径：
+  - 本 SDK 是独立客户端库，可直接装在手机/桌面/服务端应用里。
+  - 不强依赖本地 `superVM` 进程。
+  - 默认本地完成加密/签名/证明；联网仅用于查询/广播/RPC。
 
 ### 1.1 API 对照入口（建议先看）
 - 方法/入参/回参按分类速查：
@@ -24,11 +28,19 @@ npm run build
 ```ts
 import { WalletSdkClient } from "@novovm/wallet-sdk";
 
+const hostRuntime = {
+  async handleJsonRpc(payload) {
+    // 替换成你的宿主 runtime 适配器（任意实现均可）。
+    // 这里只是示例，不代表必须依赖 superVM 进程。
+    return yourRuntime.handleJsonRpc(payload);
+  }
+};
+
 const client = new WalletSdkClient({
   rpcTransport: {
     async send(payload) {
       // 进程内直连：直接调用宿主 runtime，不走 HTTP
-      return supervmRuntime.handleJsonRpc(payload);
+      return hostRuntime.handleJsonRpc(payload);
     }
   }
 });
@@ -66,7 +78,7 @@ import { WalletSdkClient, AccountManager, KeyManager } from "@novovm/wallet-sdk"
 const client = new WalletSdkClient({
   rpcTransport: {
     async send(payload) {
-      return supervmRuntime.handleJsonRpc(payload);
+      return hostRuntime.handleJsonRpc(payload);
     }
   },
   accountManager: new AccountManager(),

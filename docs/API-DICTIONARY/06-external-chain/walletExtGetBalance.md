@@ -6,7 +6,7 @@
 - Category: 06-external-chain
 
 ## 2. Input
-- Input spec: `{ connector, chain, assetId, owner }`
+- Input spec: `{ connector, chain, assetId, owner, standard?, tokenAddress? }`
 
 ### 2.1 Field Rules
 | Field | Rule |
@@ -15,6 +15,8 @@
 | chain | Chain identifier string. Example: mainnet / 1 / bitcoin-mainnet. |
 | assetId | Asset identifier string. Example: NOVO / USDT / BTC. |
 | owner | Asset owner address. |
+| standard | Optional for EVM. Allowed: native / erc20. Default: native. |
+| tokenAddress | Optional for EVM erc20. If omitted, router will resolve from `assetId` when possible (for example USDT on chain 1). |
 
 ## 3. Output
 - Output spec: `{ amount, raw? }`
@@ -32,10 +34,11 @@
 ```ts
 const result = await client.walletExtGetBalance(
 {
-  "connector": "btc",
-  "chain": "bitcoin-mainnet",
-  "assetId": "BTC",
-  "owner": "bc1qownerexample000000000000000000000000000"
+  "connector": "evm",
+  "chain": "1",
+  "standard": "erc20",
+  "assetId": "USDT",
+  "owner": "0x1111111111111111111111111111111111111111"
 }
 );
 ```
@@ -48,10 +51,11 @@ const result = await client.walletExtGetBalance(
   "method": "wallet_ext_getBalance",
   "params": [
     {
-      "connector": "btc",
-      "chain": "bitcoin-mainnet",
-      "assetId": "BTC",
-      "owner": "bc1qownerexample000000000000000000000000000"
+      "connector": "evm",
+      "chain": "1",
+      "standard": "erc20",
+      "assetId": "USDT",
+      "owner": "0x1111111111111111111111111111111111111111"
     }
   ]
 }

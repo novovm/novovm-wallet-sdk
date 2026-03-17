@@ -6,6 +6,12 @@ NOVOVM Wallet SDK for SuperVM mainnet and plugin domains (EVM-compatible).
 - EVM is a plugin compatibility domain, not a separate chain in this project.
 - Wallet developers use one SDK and route by method-domain introspection.
 
+## Independence (Important)
+- This is an independent SDK package, usable directly in mobile/desktop/server apps.
+- No mandatory local `superVM` process dependency.
+- Crypto/sign/proof flows are local-first by default.
+- Network/RPC is optional and only needed for query/broadcast or remote runtime mode.
+
 ## Monorepo Layout
 - `specs/`: protocol and JSON-RPC compatibility spec
 - `packages/sdk-ts/`: TypeScript SDK
@@ -165,6 +171,10 @@ npm run build
 Client transport modes:
 - In-process direct call (recommended): pass `rpcTransport` to `WalletSdkClient` and call host runtime directly.
 - Remote RPC mode (optional): pass `endpoint` (for example `http://127.0.0.1:9899`) when SDK and runtime are in different processes/machines.
+
+Download/install details:
+- `docs/NOVOVM-WALLET-SDK-DOWNLOAD-INSTALL-GUIDE-2026-03-17.md`
+- `docs/NOVOVM-WALLET-SDK-VERSION-NOTES-2026-03-17.md`
 
 Rust:
 
