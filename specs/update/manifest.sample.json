@@ -2,7 +2,7 @@
   "schema_version": "1",
   "channel": "stable",
   "released_at": "2026-03-17T10:00:00Z",
-  "min_updater_version": "0.1.0",
+  "min_updater_version": "1.0.0",
   "packages": [
     {
       "name": "wallet-sdk-rust",
@@ -43,3 +43,4 @@
     "previous_manifest_url": "https://releases.novovm.org/manifests/stable-2026-03-10.json"
   }
 }
+

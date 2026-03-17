@@ -1,6 +1,6 @@
 [package]
 name = "novovm-wallet-sdk-rust"
-version = "0.1.0"
+version = "1.0.0"
 edition = "2021"
 license = "MIT"
 
@@ -14,5 +14,6 @@ argon2 = "0.5"
 base64 = "0.22"
 rand = "0.8"
 sha2 = "0.10"
-aoem-bindings = { path = "../../../SUPERVM/crates/aoem-bindings" }
-novovm-key-sdk-lite-rust = { path = "../key-sdk-lite-rust" }
+aoem-bindings = { version = "0.1.0", path = "../../../SUPERVM/crates/aoem-bindings" }
+novovm-key-sdk-lite-rust = { version = "1.0.0", path = "../key-sdk-lite-rust" }
+

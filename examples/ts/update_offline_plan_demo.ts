@@ -25,7 +25,7 @@ async function main(): Promise<void> {
     schema_version: "1",
     channel: "stable",
     released_at: "2026-03-17T00:00:00Z",
-    min_updater_version: "0.1.0",
+    min_updater_version: "1.0.0",
     packages: [
       {
         name: "wallet-sdk-ts",
@@ -56,8 +56,8 @@ async function main(): Promise<void> {
     manifestSig: bytesToBase64(new Uint8Array([1, 2, 3])), // demo only
     manifestSigEncoding: "base64",
     runtime: {
-      updaterVersion: "0.1.0",
-      currentVersions: { "wallet-sdk-ts": "0.1.0" },
+      updaterVersion: "1.0.0",
+      currentVersions: { "wallet-sdk-ts": "1.0.0" },
       supportedMethods: ["novovm_getMethodDomain", "novovm_getSurfaceMap"],
       abi: "v1",
       platform
@@ -75,7 +75,7 @@ async function main(): Promise<void> {
   });
 
   const result = await executeOfflineUpdatePlan(plan, {
-    captureSnapshot: async () => ({ activeVersion: "0.1.0" }),
+    captureSnapshot: async () => ({ activeVersion: "1.0.0" }),
     activatePackage: async (pkg: PreparedPackageUpdate) => {
       process.stdout.write(`activate ${pkg.name}@${pkg.toVersion}\n`);
     },
@@ -91,3 +91,4 @@ main().catch((err) => {
   process.stderr.write(String(err?.stack ?? err) + "\n");
   process.exitCode = 1;
 });
+

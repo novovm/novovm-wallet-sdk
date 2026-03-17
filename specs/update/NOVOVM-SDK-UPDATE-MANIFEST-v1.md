@@ -7,11 +7,11 @@
   "schema_version": "1",
   "channel": "stable|beta|canary",
   "released_at": "2026-03-17T00:00:00Z",
-  "min_updater_version": "0.1.0",
+  "min_updater_version": "1.0.0",
   "packages": [
     {
       "name": "wallet-sdk-ts|wallet-sdk-rust|key-sdk-lite-ts|key-sdk-lite-rust|aoem-ffi-lite",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "semver_level": "patch|minor|major",
       "artifacts": [
         {
@@ -44,3 +44,4 @@
 2. 校验 artifact hash  
 3. 校验平台与 ABI 兼容  
 4. 执行升级健康检查
+

@@ -34,7 +34,7 @@ impl OfflineUpdateApplier for DemoApplier {
 
 fn main() -> Result<()> {
     let mut applier = DemoApplier {
-        active: "wallet-sdk-ts@0.1.0".to_string(),
+        active: "wallet-sdk-ts@1.0.0".to_string(),
     };
     let plan = PreparedOfflineUpdatePlan {
         schema_version: "1".to_string(),
@@ -44,7 +44,7 @@ fn main() -> Result<()> {
         warnings: Vec::new(),
         packages: vec![PreparedPackageUpdate {
             name: "wallet-sdk-ts".to_string(),
-            from_version: Some("0.1.0".to_string()),
+            from_version: Some("1.0.0".to_string()),
             to_version: "0.1.1".to_string(),
             semver_level: "patch".to_string(),
             platform: "win-x64".to_string(),
@@ -59,3 +59,4 @@ fn main() -> Result<()> {
     println!("{}", serde_json::to_string_pretty(&out)?);
     Ok(())
 }
+
