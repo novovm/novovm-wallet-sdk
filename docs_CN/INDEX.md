@@ -1,0 +1,32 @@
+# NOVOVM Wallet SDK 文档索引
+
+- 架构总览：
+  - `NOVOVM-WALLET-SDK-PANORAMA-ARCH-2026-03-16.md`
+- SDK 开发者手册：
+  - `NOVOVM-WALLET-SDK-DEVELOPER-HANDBOOK-2026-03-17.md`
+- SDK API 方法对照（按分类/入参/回参）：
+  - `NOVOVM-WALLET-SDK-API-REFERENCE-2026-03-17.md`
+- API 字典（按功能/按方法分文件）：
+  - `API-DICTIONARY/README.md`
+- 评估/架构/功能矩阵/计划：
+  - `NOVOVM-WALLET-SDK-CRYPTO-ACCOUNT-ARCH-FUNCTION-MATRIX-2026-03-16.md`
+- Key SDK Lite 全景：
+  - `NOVOVM-KEY-SDK-LITE-PANORAMA-2026-03-17.md`
+- Key SDK Lite SignIntent 规范（协议规格，位于 specs）：
+  - `../specs/key-sdk-lite/NOVOVM-KEY-SDK-LITE-SIGN-INTENT-V1.md`
+- AOEM FFI Lite ABI（协议规格，位于 specs）：
+  - `../specs/key-sdk-lite/NOVOVM-AOEM-FFI-LITE-ABI-v1-2026-03-17.md`
+- AOEM FFI Lite 构建运行手册：
+  - `NOVOVM-AOEM-FFI-LITE-BUILD-RUNBOOK-2026-03-17.md`
+- 核心自动升级方案：
+  - `NOVOVM-WALLET-SDK-CORE-AUTO-UPGRADE-SCHEME-2026-03-17.md`
+- 多币种与外链工具方案：
+  - `NOVOVM-WALLET-SDK-MULTI-CURRENCY-EXTERNAL-TOOLING-2026-03-17.md`
+- 用户身份与本地隐私保护方案：
+  - `NOVOVM-WALLET-SDK-USER-IDENTITY-LOCAL-PRIVACY-2026-03-17.md`
+- 更新清单规范（协议规格，位于 specs）：
+  - `../specs/update/NOVOVM-SDK-UPDATE-MANIFEST-v1.md`
+- 开发规则（参照 SuperVM 口径）：
+  - `NOVOVM-WALLET-SDK-DEVELOPMENT-RULES-2026-03-16.md`
+- 迁移台账：
+  - `NOVOVM-WALLET-SDK-MIGRATION-LEDGER-2026-03-16.md`

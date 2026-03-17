@@ -1,0 +1,16 @@
+{
+  "name": "@novovm/wallet-sdk",
+  "version": "0.1.0",
+  "description": "NOVOVM Wallet SDK (SuperVM mainnet + EVM plugin compatibility)",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rimraf dist"
+  },
+  "devDependencies": {
+    "rimraf": "^6.0.1",
+    "typescript": "^5.9.2"
+  }
+}
+

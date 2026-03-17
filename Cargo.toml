@@ -1,0 +1,3 @@
+[workspace]
+members = ["crates/sdk-rust", "crates/key-sdk-lite-rust", "crates/aoem-ffi-lite"]
+resolver = "2"

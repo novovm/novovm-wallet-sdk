@@ -1,0 +1,45 @@
+{
+  "schema_version": "1",
+  "channel": "stable",
+  "released_at": "2026-03-17T10:00:00Z",
+  "min_updater_version": "0.1.0",
+  "packages": [
+    {
+      "name": "wallet-sdk-rust",
+      "version": "0.2.0",
+      "semver_level": "minor",
+      "artifacts": [
+        {
+          "platform": "win-x64",
+          "url": "https://releases.novovm.org/wallet-sdk-rust/0.2.0/win-x64.zip",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "size_bytes": 1234567
+        }
+      ],
+      "compat": {
+        "abi": "v1",
+        "requires": ["novovm_getMethodDomain", "novovm_getSurfaceMap"]
+      }
+    },
+    {
+      "name": "aoem-ffi-lite",
+      "version": "0.2.0",
+      "semver_level": "minor",
+      "artifacts": [
+        {
+          "platform": "android-arm64-v8a",
+          "url": "https://releases.novovm.org/aoem-ffi-lite/0.2.0/android-arm64-v8a.so",
+          "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "size_bytes": 654321
+        }
+      ],
+      "compat": {
+        "abi": "v1",
+        "requires": ["aoem_lite_abi_version", "aoem_lite_capabilities_json"]
+      }
+    }
+  ],
+  "rollback": {
+    "previous_manifest_url": "https://releases.novovm.org/manifests/stable-2026-03-10.json"
+  }
+}

@@ -1,0 +1,30 @@
+# NOVOVM Wallet SDK Documentation Index
+
+- Architecture overview:
+  - `NOVOVM-WALLET-SDK-PANORAMA-ARCH-2026-03-16.md`
+- SDK developer handbook:
+  - `NOVOVM-WALLET-SDK-DEVELOPER-HANDBOOK-2026-03-17.md`
+- SDK API reference (grouped by category):
+  - `NOVOVM-WALLET-SDK-API-REFERENCE-2026-03-17.md`
+- API dictionary (split by category/method):
+  - `API-DICTIONARY/README.md`
+- Evaluation, architecture, function matrix, and roadmap:
+  - `NOVOVM-WALLET-SDK-CRYPTO-ACCOUNT-ARCH-FUNCTION-MATRIX-2026-03-16.md`
+- Key SDK Lite panorama:
+  - `NOVOVM-KEY-SDK-LITE-PANORAMA-2026-03-17.md`
+- Key SDK Lite SignIntent spec (in `specs`):
+  - `../specs/key-sdk-lite/NOVOVM-KEY-SDK-LITE-SIGN-INTENT-V1.md`
+- AOEM FFI Lite ABI spec (in `specs`):
+  - `../specs/key-sdk-lite/NOVOVM-AOEM-FFI-LITE-ABI-v1-2026-03-17.md`
+- AOEM FFI Lite build runbook:
+  - `NOVOVM-AOEM-FFI-LITE-BUILD-RUNBOOK-2026-03-17.md`
+- Core auto-upgrade scheme:
+  - `NOVOVM-WALLET-SDK-CORE-AUTO-UPGRADE-SCHEME-2026-03-17.md`
+- Multi-currency and external-chain tooling:
+  - `NOVOVM-WALLET-SDK-MULTI-CURRENCY-EXTERNAL-TOOLING-2026-03-17.md`
+- User identity and local privacy protection:
+  - `NOVOVM-WALLET-SDK-USER-IDENTITY-LOCAL-PRIVACY-2026-03-17.md`
+- Development rules (aligned with SuperVM style):
+  - `NOVOVM-WALLET-SDK-DEVELOPMENT-RULES-2026-03-16.md`
+- Migration ledger:
+  - `NOVOVM-WALLET-SDK-MIGRATION-LEDGER-2026-03-16.md`
